@@ -3,8 +3,10 @@ import java.util.Scanner;
 import java.util.Map;
 
 public class BankAppRunner {
-    static Scanner sc;
-    static Map<String, String> map;
+    static Scanner sc = new Scanner(System.in);
+    static Map<String, String> credentials = new HashMap<>();
+    static Map<String, Account> accounts = new HashMap<>();
+    
 
     public BankAppRunner() {
     }
@@ -41,7 +43,7 @@ public class BankAppRunner {
             String user = allInput[0];
             String pass = allInput[1];
 
-            if (map.containsKey(user) && map.get(user).equals(pass)) {
+            if (credentials.containsKey(user) && credentials.get(user).equals(pass)) {
                 System.out.println("Login successful.");
                 return user;
             } else {
@@ -53,10 +55,10 @@ public class BankAppRunner {
     }
 
     static {
-        sc = new Scanner(System.in);
-        map = new HashMap<String, String>();
-        map.put("admin", "admin123");
-        map.put("user1", "pass1");
-        map.put("user2", "pass2");
+        credentials.put("admin", "admin123");
+        credentials.put("user1", "pass1");
+        credentials.put("user2", "pass2");
+        credentials.put("user3", "pass3");
+        
     }
 }
