@@ -5,17 +5,30 @@ import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
+import jakarta.annotation.PostConstruct;
+
 @Service
 public class BankService {
     private Map<String, String> credentials = new HashMap<>();
-    private Map<String, Account> accounts = new HashMap<>();
+    private final AccountRepository accountRepository;
 
-    public BankService() {
+    public BankService(AccountRepository accountRepository) {
+        this.accountRepository = accountRepository;
         credentials.put("admin", "admin123");
         credentials.put("user1", "pass1");
         credentials.put("user2", "pass2");
-        accounts.put("user1", new SavingsAccount("user1", 500.0));
-        accounts.put("user2", new SavingsAccount("user2", 200.0));
+    }
+
+    @PostConstruct
+    public void init() {
+        if (accountRepository.count() == 0) {
+            SavingsAccount a1 = new SavingsAccount("user1", 500.0);
+            a1.setId("user1");
+            accountRepository.save(a1);
+            SavingsAccount a2 = new SavingsAccount("user2", 200.0);
+            a2.setId("user2");
+            accountRepository.save(a2);
+        }
     }
 
     public boolean validateLogin(String username, String password) {
@@ -23,29 +36,38 @@ public class BankService {
     }
 
     public Account getAccount(String username) {
-        return accounts.get(username);
+        return accountRepository.findById(username).orElse(null);
     }
 
     public Map<String, Account> getAllAccounts() {
-        return accounts;
+        Map<String, Account> map = new HashMap<>();
+        accountRepository.findAll().forEach(a -> map.put(a.getId(), a));
+        return map;
+    }
+
+    public void saveAccount(Account account) {
+        accountRepository.save(account);
     }
 
     public boolean deleteAccount(String username) {
-        if (!accounts.containsKey(username)) return false;
-        accounts.remove(username);
+        if (!accountRepository.existsById(username)) return false;
+        accountRepository.deleteById(username);
         credentials.remove(username);
         return true;
     }
 
     public boolean updateOwner(String username, String newOwner) {
-        Account account = accounts.get(username);
+        Account account = accountRepository.findById(username).orElse(null);
         if (account == null) return false;
         account.setOwner(newOwner);
+        accountRepository.save(account);
         return true;
     }
 
     public void addAccount(String username, String password, double initialBalance) {
         credentials.put(username, password);
-        accounts.put(username, new SavingsAccount(username, initialBalance));
+        SavingsAccount account = new SavingsAccount(username, initialBalance);
+        account.setId(username);
+        accountRepository.save(account);
     }
 }
