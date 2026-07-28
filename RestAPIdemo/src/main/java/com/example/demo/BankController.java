@@ -54,6 +54,7 @@ public class BankController {
         if (account == null) return ResponseEntity.notFound().build();
         double amount = body.get("amount");
         account.deposit(amount);
+        bankService.saveAccount(account);
         return ResponseEntity.ok("Deposited $" + amount + ". New balance: $" + account.getBalance());
     }
 
@@ -67,6 +68,7 @@ public class BankController {
         if (account.getBalance() == before) {
             return ResponseEntity.badRequest().body("Withdrawal denied. Minimum balance constraint not met.");
         }
+        bankService.saveAccount(account);
         return ResponseEntity.ok("Withdrew $" + amount + ". New balance: $" + account.getBalance());
     }
 
