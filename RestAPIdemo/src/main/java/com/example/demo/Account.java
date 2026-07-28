@@ -23,6 +23,10 @@ public abstract class Account implements Transactable {
 
     public abstract String getAccountType();
 
+    public List<String> getTransactionHistory() { 
+    return transactionHistory; 
+}
+
     public void deposit(double amount) {
         balance += amount;
         transactionHistory.add("Deposited: $" + amount);
@@ -47,5 +51,6 @@ public abstract class Account implements Transactable {
 
     public double getBalance() { return balance; }
     public String getOwner() { return owner; }
+    public void setOwner(String owner) { this.owner = owner; }
     protected void setBalance(double balance) { this.balance = balance; }
 }

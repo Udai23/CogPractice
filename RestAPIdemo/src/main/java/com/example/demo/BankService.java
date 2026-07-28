@@ -29,4 +29,23 @@ public class BankService {
     public Map<String, Account> getAllAccounts() {
         return accounts;
     }
+
+    public boolean deleteAccount(String username) {
+        if (!accounts.containsKey(username)) return false;
+        accounts.remove(username);
+        credentials.remove(username);
+        return true;
+    }
+
+    public boolean updateOwner(String username, String newOwner) {
+        Account account = accounts.get(username);
+        if (account == null) return false;
+        account.setOwner(newOwner);
+        return true;
+    }
+
+    public void addAccount(String username, String password, double initialBalance) {
+        credentials.put(username, password);
+        accounts.put(username, new SavingsAccount(username, initialBalance));
+    }
 }

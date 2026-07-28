@@ -1,4 +1,4 @@
-
+package com.example.demo;
 public class SavingsAccount extends Account {
     private static final double MINIMUM_BALANCE = 100.0;
 
