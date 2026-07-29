@@ -1,0 +1,150 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: 88px 64px;
+  overflow: hidden;
+
+  @media (max-width: 1024px) {
+    padding-block: 56px 40px;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 6px 16px;
+}
+
+.hero h1 {
+  max-width: 780px;
+}
+
+.highlight {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lede {
+  max-width: 520px;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+
+  @media (max-width: 560px) {
+    flex-direction: column;
+    width: 100%;
+    max-width: 280px;
+
+    .btn {
+      justify-content: center;
+    }
+  }
+}
+
+.hero-card {
+  margin-top: 56px;
+  filter: drop-shadow(var(--shadow));
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+
+.blob {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+}
+
+.blob-1 {
+  width: 320px;
+  height: 320px;
+  top: -120px;
+  left: -80px;
+  background: var(--lavender);
+}
+
+.blob-2 {
+  width: 280px;
+  height: 280px;
+  top: -60px;
+  right: -100px;
+  background: var(--pink);
+}
+
+.blob-3 {
+  width: 240px;
+  height: 240px;
+  bottom: -140px;
+  left: 45%;
+  background: var(--mint);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-block: 24px 80px;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 28px;
+  text-align: left;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+  background: linear-gradient(135deg, var(--sky), var(--mint));
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.feature-card p {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 150%;
+}

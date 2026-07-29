@@ -1,0 +1,74 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-block: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--text-h);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-blob {
+  width: 30px;
+  height: 30px;
+  border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+  background: linear-gradient(135deg, var(--lavender), var(--pink));
+  box-shadow: var(--shadow-soft);
+}
+
+.site-nav {
+  display: flex;
+  gap: 28px;
+  margin-inline: auto;
+  font-weight: 600;
+
+  a {
+    text-decoration: none;
+    color: var(--text);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--text-h);
+    }
+  }
+
+  @media (max-width: 860px) {
+    display: none;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+
+  @media (max-width: 560px) {
+    .btn-ghost {
+      display: none;
+    }
+  }
+}
