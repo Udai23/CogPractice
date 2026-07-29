@@ -94,4 +94,20 @@ public class BankController {
         if (!bankService.updateOwner(username, newOwner)) return ResponseEntity.notFound().build();
         return ResponseEntity.ok("Owner name updated to '" + newOwner + "' for account '" + username + "'.");
     }
+
+    @PostMapping("/add")
+    public ResponseEntity<String> addAccount(@RequestBody Map<String, String> body) {
+        String username = body.get("username");
+        String password = body.get("password");
+        String balanceStr = body.get("initialBalance");
+        if (username == null || username.isBlank() || password == null || password.isBlank()) {
+            return ResponseEntity.badRequest().body("'username' and 'password' are required.");
+        }
+        if (bankService.getAccount(username) != null) {
+            return ResponseEntity.badRequest().body("Account '" + username + "' already exists.");
+        }
+        double initialBalance = balanceStr != null ? Double.parseDouble(balanceStr) : 0.0;
+        bankService.addAccount(username, password, initialBalance);
+        return ResponseEntity.ok("Account created for '" + username + "' with balance $" + initialBalance);
+    }
 }
