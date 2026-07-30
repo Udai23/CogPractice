@@ -10,13 +10,15 @@ import org.springframework.web.bind.annotation.*;
 public class LoginController {
 
     private final LoginService loginService;
+    private final JwtUtil jwtUtil;
 
-    public LoginController(LoginService loginService) {
+    public LoginController(LoginService loginService, JwtUtil jwtUtil) {
         this.loginService = loginService;
+        this.jwtUtil = jwtUtil;
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody Map<String, String> body) {
+    public ResponseEntity<?> login(@RequestBody Map<String, String> body) {
         String username = body.get("username");
         String password = body.get("password");
 
@@ -25,7 +27,11 @@ public class LoginController {
         }
 
         if (loginService.login(username, password)) {
-            return ResponseEntity.ok("Login successful. Welcome, " + username + "!");
+            String token = jwtUtil.generateToken(username);
+            return ResponseEntity.ok(Map.of(
+                    "token", token,
+                    "message", "Login successful. Welcome, " + username + "!"
+            ));
         }
 
         return ResponseEntity.status(401).body("Invalid username or password.");
